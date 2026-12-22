@@ -1,0 +1,74 @@
+{
+  "total_steps": 5,
+  "total_time_ms": 11641,
+  "trajectory": [
+    {
+      "step_number": 1,
+      "node_name": "agent",
+      "input": "Скільки коштують 2 мишки зі знижкою 10% з доставкою у Львів?",
+      "output": "Виклик tools: ['check_product']",
+      "tool_calls": [
+        {
+          "name": "check_product",
+          "args": {
+            "product_name": "мишка"
+          }
+        }
+      ],
+      "timestamp": "2026-12-21T17:12:15.471503+00:00",
+      "duration_ms": 640
+    },
+    {
+      "step_number": 1,
+      "node_name": "tools",
+      "input": "[{'name': 'check_product', 'args': {'product_name': 'мишка'}, 'id': 'call_7800069798010154733', 'type': 'tool_call'}]",
+      "output": "{\"status\": \"ok\", \"data\": {\"product\": \"мишка\", \"price_uah\": 850.0, \"stock\": 20, \"available\": true}}",
+      "tool_calls": [],
+      "timestamp": "2026-12-21T17:12:15.471503+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input": "{\"status\": \"ok\", \"data\": {\"product\": \"мишка\", \"price_uah\": 850.0, \"stock\": 20, \"available\": true}}",
+      "output": "Виклик tools: ['calculate_order_total', 'calculate_delivery']",
+      "tool_calls": [
+        {
+          "name": "calculate_order_total",
+          "args": {
+            "discount_percent": 10,
+            "price": 850,
+            "quantity": 2
+          }
+        },
+        {
+          "name": "calculate_delivery",
+          "args": {
+            "order_sum": 1530,
+            "city": "Львів"
+          }
+        }
+      ],
+      "timestamp": "2026-12-21T17:12:16.334294+00:00",
+      "duration_ms": 859
+    },
+    {
+      "step_number": 2,
+      "node_name": "tools",
+      "input": "[{'name': 'calculate_order_total', 'args': {'discount_percent': 10, 'price': 850, 'quantity': 2}, 'id': 'call_15875889995000161033', 'type': 'tool_call'}, {'name': 'calculate_delivery', 'args': {'order_sum': 1530, 'city': 'Львів'}, 'id': 'call_15875889995000160922', 'type': 'tool_call'}]",
+      "output": "{\"status\": \"ok\", \"data\": {\"price_uah\": 850.0, \"quantity\": 2, \"discount_percent\": 10.0, \"subtotal_uah\": 1700.0, \"total_uah\": 1530.0}} | {\"status\": \"ok\", \"data\": {\"city\": \"Львів\", \"order_sum_uah\": 1530.0, \"delivery_cost_uah\": 120.0, \"note\": \"Стандартний тариф доставки\"}}",
+      "tool_calls": [],
+      "timestamp": "2026-12-21T17:12:16.338320+00:00",
+      "duration_ms": 15
+    },
+    {
+      "step_number": 3,
+      "node_name": "agent",
+      "input": "{\"status\": \"ok\", \"data\": {\"city\": \"Львів\", \"order_sum_uah\": 1530.0, \"delivery_cost_uah\": 120.0, \"note\": \"Стандартний тариф доставки\"}}",
+      "output": "[{'type': 'text', 'text': 'Для замовлення 2 мишок виконано такі розрахунки:\\n\\n* **Ціна за 1 мишку:** 850 грн\\n* **Вартість 2 мишок зі знижкою 10%:** 1 530 грн *(загальна сума без знижки — 1 700 грн)*\\n* **Вартість доставки у м. Львів:** 120 грн\\n\\n**Загальна сума до сплати (з урахуванням доставки):** **1 650 грн**. \\n\\nБажаєте оформити замовлення?', 'extras': {'signature': 'EqQBCqEBAVjVB3uHKll06bgISlUSmhpFz6AXXXI0hHuk3hvbBVaopLmoJZELhsthiRyHyNO7dcQ0JkkUo09X9b4e4v2m1fyUp8pUXJ/luqoIL6xnHQXvJnwrx+",
+      "tool_calls": [],
+      "timestamp": "2026-12-21T17:12:17.366604+00:00",
+      "duration_ms": 1015
+    }
+  ]
+}
